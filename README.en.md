@@ -15,6 +15,12 @@ internals and everything can be undone with one button or command.
 Grab `LiteBoost.exe` (~13 MB, portable) from **[Releases](https://github.com/k73685186-del/LiteBoost/releases/latest)** and put
 `rules.json` next to it. Or run from sources: `python liteboost_gui.py` (Python 3.9+, `psutil`).
 
+## Screenshots
+
+| Light theme | Dark theme |
+|---|---|
+| ![LiteBoost — light theme](docs/screenshots/light.png) | ![LiteBoost — dark theme](docs/screenshots/dark.png) |
+
 ## Features
 
 - **Checklist GUI with a dark theme**: memory usage, what exactly will happen and why a
