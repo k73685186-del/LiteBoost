@@ -16,7 +16,7 @@
 ## Скачать
 
 Готовый `LiteBoost.exe` (~13 МБ, без установки) — в разделе
-**[Releases](../../releases/latest)**. Рядом с `.exe` положите `rules.json` (он же лежит в
+**[Releases](https://github.com/k73685186-del/LiteBoost/releases/latest)**. Рядом с `.exe` положите `rules.json` (он же лежит в
 репозитории) — LiteBoost ищет правила рядом с собой.
 
 Также можно запустить из исходников: `python liteboost_gui.py` (нужен Python 3.9+ и `psutil`).

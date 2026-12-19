@@ -12,7 +12,7 @@ internals and everything can be undone with one button or command.
 
 ## Download
 
-Grab `LiteBoost.exe` (~13 MB, portable) from **[Releases](../../releases/latest)** and put
+Grab `LiteBoost.exe` (~13 MB, portable) from **[Releases](https://github.com/k73685186-del/LiteBoost/releases/latest)** and put
 `rules.json` next to it. Or run from sources: `python liteboost_gui.py` (Python 3.9+, `psutil`).
 
 ## Features
