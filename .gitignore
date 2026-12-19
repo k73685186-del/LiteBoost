@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.spec
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+app/
+state.json
+settings.json
+*.log
+*.tmp

@@ -1,0 +1,153 @@
+{
+  "schema": 2,
+  "never_touch": [
+    "python", "crashhandler", "crashreport", "werfault",
+    "antivirus", "defender", "kaspersky", "drweb", "eset", "avast",
+    "nvidia", "nvcontainer", "nvsphelper", "nvtelemetry", "nvtopps", "nvbackend",
+    "klever", "windhawk", "sharex", "astra", "opencode", "node",
+    "chrome", "msedge", "firefox", "opera", "brave", "vivaldi", "browser"
+  ],
+  "rules": [
+    {
+      "name": "Мессенджеры в трее",
+      "names": ["Telegram.exe", "AyuGram.exe", "Telegram Desktop.exe", "Discord.exe",
+                "DiscordPTB.exe", "DiscordCanary.exe", "whatsapp.exe", "Viber.exe",
+                "Skype.exe", "Signal.exe", "Element.exe", "Wire.exe", "slack.exe"],
+      "enabled": true,
+      "strategy": "close",
+      "close_wait_sec": 5,
+      "skip_foreground": true,
+      "single_main_process": true,
+      "main_process_exclude_cmdline": ["--type="],
+      "min_mem_mb": 30,
+      "reason": "мессенджер из автозапуска: свернётся в трей и сам запустится снова"
+    },
+    {
+      "name": "Звонки и видеоконференции",
+      "names": ["Teams.exe", "ms-teams.exe", "Zoom.exe"],
+      "enabled": true,
+      "strategy": "close",
+      "close_wait_sec": 5,
+      "skip_foreground": true,
+      "min_mem_mb": 40,
+      "reason": "клиент видеозвонков в фоне — перед созвоном его всё равно откроют заново"
+    },
+    {
+      "name": "Музыка и медиаплееры в трее",
+      "names": ["Spotify.exe", "Music.UI.exe", "iTunes.exe", "AppleMusic.exe", "foobar2000.exe",
+                "AIMP.exe", "MusicBee.exe", "winamp.exe", "Deezer.exe", "Amazon Music.exe"],
+      "enabled": true,
+      "strategy": "close",
+      "close_wait_sec": 4,
+      "skip_foreground": true,
+      "min_mem_mb": 30,
+      "reason": "плеер или музыкальный клиент в трее — вернётся из автозапуска"
+    },
+    {
+      "name": "Облачная синхронизация",
+      "names": ["OneDrive.exe", "Dropbox.exe", "GoogleDriveFS.exe", "YandexDisk.exe",
+                "MailRuCloud.exe", "Syncthing.exe", "iCloudServices.exe", "iCloud.exe",
+                "Nextcloud.exe", "pCloud.exe", "MEGAsync.exe"],
+      "enabled": true,
+      "strategy": "close",
+      "close_wait_sec": 4,
+      "skip_foreground": true,
+      "min_mem_mb": 25,
+      "reason": "синхронизация файлов в фоне: закроется мягко, досинхронизирует при следующем запуске"
+    },
+    {
+      "name": "Торренты и загрузчики",
+      "names": ["qBittorrent.exe", "uTorrent.exe", "BitTorrent.exe", "Transmission.exe",
+                "IDMan.exe", "FreeDownloadManager.exe", "Thunder.exe"],
+      "enabled": true,
+      "strategy": "close",
+      "close_wait_sec": 6,
+      "skip_foreground": true,
+      "min_mem_mb": 30,
+      "reason": "торрент-клиент или загрузчик в фоне (активная закачка свернётся и продолжится позже)"
+    },
+    {
+      "name": "Игровые лаунчеры в фоне",
+      "names": ["EpicGamesLauncher.exe", "Battle.net.exe", "Agent.exe", "GalaxyClient.exe",
+                "GOGGalaxy.exe", "EADesktop.exe", "Origin.exe", "UbisoftConnect.exe", "upc.exe",
+                "Playnite.DesktopApp.exe", "Playnite.FullscreenApp.exe", "steam.exe",
+                "steamwebhelper.exe", "steamservice.exe", "RiotClientServices.exe",
+                "Overwolf.exe", "CurseForge.exe", "RockstarService.exe"],
+      "enabled": true,
+      "strategy": "close",
+      "close_wait_sec": 6,
+      "skip_foreground": true,
+      "single_main_process": true,
+      "main_process_exclude_cmdline": ["--type=", "-contentproc", "/prefetch:", "-childid"],
+      "min_mem_mb": 80,
+      "reason": "игровой лаунчер в фоне; перед игрой его всё равно запустят заново"
+    },
+    {
+      "name": "Утилиты в трее и фоновые помощники",
+      "names": ["Everything.exe", "Lightshot.exe", "Flameshot.exe", "obs64.exe", "obs32.exe",
+                "streamlabs.exe", "EarTrumpet.exe", "DiscordOverlay.exe", "Lively.exe",
+                "Rainmeter.exe", "TranslucentTB.exe", "AutoHotkey.exe", "AutoHotkeyU64.exe",
+                "TwinkleTray.exe", "Twinkle Tray.exe", "OpenRGB.exe", "wallpaper32.exe",
+                "wallpaper64.exe", "iCUE.exe", "lghub_agent.exe", "f.lux.exe", "flux.exe",
+                "DisplayFusion.exe", "PowerToys.exe", "Creative Cloud.exe", "CCXProcess.exe",
+                "AdobeIPCBroker.exe", "Voicemod.exe", "Krisp.exe"],
+      "enabled": true,
+      "strategy": "close",
+      "close_wait_sec": 4,
+      "skip_foreground": true,
+      "min_mem_mb": 25,
+      "reason": "фоновая утилита или помощник из автозапуска (закроется мягко, вернётся сам)"
+    },
+    {
+      "name": "Средства разработки в фоне",
+      "names": ["Code.exe", "Cursor.exe", "Windsurf.exe", "idea64.exe", "pycharm64.exe",
+                "webstorm64.exe", "goland64.exe", "clion64.exe", "rider64.exe", "phpstorm64.exe",
+                "devenv.exe", "sublime_text.exe", "Docker Desktop.exe", "postman.exe"],
+      "enabled": false,
+      "strategy": "suspend",
+      "close_wait_sec": 5,
+      "skip_foreground": true,
+      "min_mem_mb": 200,
+      "reason": "тяжёлый редактор/IDE: по умолчанию выключено; при включении — заморозка без потери состояния"
+    },
+    {
+      "name": "Системные, но необязательные (заморозка)",
+      "names": ["SearchIndexer.exe", "SearchProtocolHost.exe", "SearchFilterHost.exe",
+                "spoolsv.exe", "wmpnetwk.exe", "PhoneExperienceHost.exe", "YourPhone.exe",
+                "GameBar.exe", "GameBarFTServer.exe", "XboxGameBarWidgets.exe",
+                "Widgets.exe", "WidgetService.exe", "HxOutlook.exe", "HxTsr.exe",
+                "Cortana.exe"],
+      "enabled": true,
+      "strategy": "suspend",
+      "allow_system": true,
+      "close_wait_sec": 0,
+      "skip_foreground": true,
+      "min_mem_mb": 20,
+      "reason": "необязательная служба Windows — замораживается на время, «Вернуть всё как было» возобновляет"
+    }
+  ],
+  "system_notes": {
+    "SearchIndexer.exe": "Windows Search — индексирует файлы для быстрого поиска в меню Пуск и Проводнике. Пока заморожен, поиск по содержимому медленнее; после возобновления доиндексирует.",
+    "SearchProtocolHost.exe / SearchFilterHost.exe": "помощники поиска, работают только во время индексации/поиска.",
+    "spoolsv.exe": "Диспетчер печати — очередь печати. Пока заморожен, документы не уходят на принтер; возобновите перед печатью.",
+    "wmpnetwk.exe": "Служба общего доступа к медиаплееру Windows — раздаёт музыку/видео по сети (DLNA). Обычному пользователю почти никогда не нужна.",
+    "PhoneExperienceHost.exe / YourPhone.exe": "Связь с телефоном (Phone Link) — синхронизация уведомлений и фото с Android/iPhone в трее.",
+    "GameBar.exe / GameBarFTServer.exe / XboxGameBarWidgets.exe": "Xbox Game Bar — оверлей и виджеты (запись, счётчик FPS). Если не пользуетесь — можно заморозить.",
+    "Widgets.exe / WidgetService.exe": "Панель виджетов Windows 11 (новости, погода). После заморозки просто не открывается до возобновления.",
+    "HxOutlook.exe / HxTsr.exe": "Почта и Календарь (новое приложение Windows). Заморозка — письма не приходят, пока не возобновите.",
+    "Cortana.exe": "Голосовой помощник Cortana — в Windows 11 почти не используется."
+  },
+  "notes": [
+    "strategy=close: мягкое закрытие (taskkill без /F, как крестик). Если программа не закрылась — НЕ убивается, а замораживается (suspend).",
+    "strategy=suspend: только заморозка (NtSuspendProcess). Процесс не жрёт CPU, состояние не теряется, restore возвращает его.",
+    "hard_protected(): системные ядра, службы, антивирусы, драйверы, сам LiteBoost и всё из never_touch не трогаются никогда. allow_system этого не снимает.",
+    "is_protected(): процессы из C:\\Windows, ProgramData и работающие от SYSTEM/LocalService/NetworkService защищены, если у правила нет allow_system: true.",
+    "never_touch: список подстрок имён (без .exe), которые не трогаем никогда: рабочие инструменты, браузеры, антивирусы, оверлеи. Меняйте под себя.",
+    "min_mem_mb: правило срабатывает, если процесс ест не меньше указанной памяти ИЛИ вся программа в сумме (важно для Electron-приложений).",
+    "single_main_process: из нескольких экземпляров берётся только главный (без флагов служебных процессов в командной строке); остальные закрываются вместе с ним.",
+    "skip_foreground: не трогать программу, в окне которой пользователь сейчас работает.",
+    "left: процессы, которые пользователь снял с разгрузки в окне, запоминаются в state.json и не предлагаются снова.",
+    "relaunch_path (необязательно): что запустить при restore --relaunch, если не удалось запомнить путь к exe. Можно с аргументами: \"C:\\...\\Update.exe\" --processStart App.exe.",
+    "Свои программы добавляйте в блок rules: имя exe, strategy, min_mem_mb, reason."
+  ]
+}

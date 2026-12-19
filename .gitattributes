@@ -1,0 +1,3 @@
+# .bat — всегда CRLF, чтобы git не ругался на смену переводов строк
+*.bat text eol=crlf
+*.cmd text eol=crlf
