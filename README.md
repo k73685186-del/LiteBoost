@@ -1,6 +1,6 @@
 # LiteBoost — безопасная разгрузка Windows
 
-[![CI](https://github.com/USER/LiteBoost/actions/workflows/ci.yml/badge.svg)](https://github.com/USER/LiteBoost/actions/workflows/ci.yml)
+[![CI](https://github.com/k73685186-del/LiteBoost/actions/workflows/ci.yml/badge.svg)](https://github.com/k73685186-del/LiteBoost/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6)
 
